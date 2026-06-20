@@ -17,6 +17,9 @@ Adds a download button in the info window of a song.
 > [!WARNING]  
 > You MUST install the [AMQ Download Helper](#amq-download-helper) as well.  
 
+## [AMQ Copy Playing Song Metadata](https://github.com/Hadarios/AMQ-Scripts/raw/master/amqCopyMetadataPlayingSong.user.js)
+Adds a button to copy the metadata of the currently playing song during a quiz on AMQ.  
+
 ## [AnisongDB Copy Metadata](https://github.com/Hadarios/AMQ-Scripts/raw/master/anisongdbCopySongMetadata.user.js)
 Adds a button to copy song metadata on AnisongDB.  
 
