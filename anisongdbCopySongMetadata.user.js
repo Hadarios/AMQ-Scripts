@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Copy metadata button for AnisongDB
 // @namespace    https://github.com/Hadarios
-// @version      1.0.3
+// @version      1.0.4
 // @description  Adds a button to copy song metadata on AnisongDB
 // @author       Hadarios
 // @match        https://anisongdb.com
@@ -44,6 +44,17 @@ function addCopyMetadata() {
 
     var metadata = `${anime} - ${type} (${song} - ${artist})\n\n${webmurl}\n${mp3url !== null ? mp3url : ''}`
 
+    var mp3Element = $('p[title="Copy mp3 link to clipboard"]').get(0)
+    var attributeName = '_ngcontent-ng-c2837928189'
+    if (mp3Element !== null) {
+        for(const attribute of mp3Element.attributes) {
+            if (attribute.name.startsWith('_ng')) {
+                attributeName = attribute.name
+                break
+            }
+        }
+    }
+
     $("img[alt=\"Anime News Network Link\"]")
         .parent()
         .parent()
@@ -51,11 +62,30 @@ function addCopyMetadata() {
         $("<p>Copy metadata</p>")
         .attr('id', 'qpCopyMetadata')
         .addClass("clickable")
-        .attr('_ngcontent-ng-c2837928189', '')
+        .attr(attributeName, '')
         .css('margin-right', '20px')
         .css('margin-top', '5px')
-        .click(() => {
+        .click((event) => {
+            var x = event.clientX + 10
+            var y = event.clientY - 20
             navigator.clipboard.writeText(metadata);
+
+            if ($("#qpCopyMetadataPopUp").length != 0) {
+                return;
+            }
+
+            $('app-song-table').append(
+                $('<div>copied</div>')
+                .attr(attributeName, '')
+                .css('left', `${x}px`)
+                .css('top', `${y}px`)
+                .attr('id', 'qpCopyMetadataPopUp')
+                .addClass('clipboardPopUp')
+            )
+
+            setTimeout(() => {
+                $("#qpCopyMetadataPopUp").remove()
+            }, 400)
         })
     );
 }
