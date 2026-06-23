@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Copy metadata button for AnisongDB
 // @namespace    https://github.com/Hadarios
-// @version      1.0.4
+// @version      1.0.5
 // @description  Adds a button to copy song metadata on AnisongDB
 // @author       Hadarios
 // @match        https://anisongdb.com
@@ -44,10 +44,10 @@ function addCopyMetadata() {
 
     var metadata = `${anime} - ${type} (${song} - ${artist})\n\n${webmurl}\n${mp3url !== null ? mp3url : ''}`
 
-    var mp3Element = $('p[title="Copy mp3 link to clipboard"]').get(0)
+    var copyLinkElement = $('.popUpSongInfo .clickable[title~="link"]').get(0)
     var attributeName = '_ngcontent-ng-c2837928189'
-    if (mp3Element !== null) {
-        for(const attribute of mp3Element.attributes) {
+    if (copyLinkElement) {
+        for(const attribute of copyLinkElement.attributes) {
             if (attribute.name.startsWith('_ng')) {
                 attributeName = attribute.name
                 break
@@ -66,8 +66,9 @@ function addCopyMetadata() {
         .css('margin-right', '20px')
         .css('margin-top', '5px')
         .click((event) => {
-            var x = event.clientX + 10
-            var y = event.clientY - 20
+            var x = event.pageX + 10
+            var y = event.pageY - 20
+            console.log(event)
             navigator.clipboard.writeText(metadata);
 
             if ($("#qpCopyMetadataPopUp").length != 0) {
