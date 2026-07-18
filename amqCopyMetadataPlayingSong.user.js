@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AMQ Copy Playing Song Metadata
 // @namespace    https://github.com/Hadarios
-// @version      1.0.0
+// @version      1.0.1
 // @description  Adds a button to copy the metadata of the currently playing song during a quiz on AMQ
 // @author       Hadarios
 // @match        https://*.animemusicquiz.com/*
@@ -10,7 +10,7 @@
 // @updateURL    https://github.com/Hadarios/AMQ-Scripts/raw/master/amqCopyMetadataPlayingSong.user.js
 // ==/UserScript==
 
-const version = "1.0.0"
+const version = "1.0.1"
 
 // don't load on login page
 if (document.getElementById("startPage")) return;
@@ -73,7 +73,7 @@ function copySongMetadata() {
     var mp3url = urls["catbox"]?.["0"]
     var webmurl = urls["catbox"]?.["720"] ?? urls["catbox"]?.["480"]
 
-    var metadata = `${anime} - ${type} (${song} - ${artist})\n\n${videoResolver.formatUrl(webmurl)}\n${mp3url !== null ? videoResolver.formatUrl(mp3url) : ''}`
+    var metadata = `${anime} - ${type} (${song} - ${artist})\n\n${videoResolver.formatUrl(webmurl)}\n${mp3url ? videoResolver.formatUrl(mp3url) : ''}`
     navigator.clipboard.writeText(metadata);
 }
 
