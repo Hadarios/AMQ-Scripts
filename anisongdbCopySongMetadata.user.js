@@ -23,7 +23,7 @@ function copyMetadata(event, metadata, attributeName) {
 	}
 
 	$('app-song-table').append(
-		$('<div>copied</div>')
+		$('<div>Copied</div>')
 		.attr(attributeName, '')
 		.css('left', `${x}px`)
 		.css('top', `${y}px`)
