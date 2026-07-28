@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Copy metadata button for AnisongDB
 // @namespace    https://github.com/Hadarios
-// @version      1.0.7
+// @version      1.0.8
 // @description  Adds a button to copy song metadata on AnisongDB
 // @author       Hadarios
 // @match        https://anisongdb.com
@@ -52,6 +52,8 @@ function addCopyMetadata() {
 
     var metadata = `${anime} - ${type} (${song} - ${artist})\n\n${webmurl}\n${mp3url !== null ? mp3url : ''}`
 	var metadataEN = `${animeEN} - ${type} (${song} - ${artist})\n\n${webmurl}\n${mp3url !== null ? mp3url : ''}`
+    var songFormatted = `${song} by ${artist}`
+    var anisongFormatted = `${anime} - ${song} by ${artist}`
 
     var attributeElement = $('#song-modal-anime-japanese').get(0)
     var attributeName = '_ngcontent-ng-c2837928189'
@@ -63,7 +65,6 @@ function addCopyMetadata() {
             }
         }
     }
-	
 	
 	
 	$(".song-modal-links")
@@ -91,7 +92,16 @@ function addCopyMetadata() {
 			return false;
 		})
 	)
-}
+	
+	$('h3:contains("Song")')
+	.addClass("clickable")
+	.on('click', (event) => {
+		copyMetadata(event, songFormatted, attributeName);
+	})
+	.on('contextmenu', (event) => {
+		copyMetadata(event, anisongFormatted, attributeName);
+		return false;
+	})}
 
 function setup() {
     console.log('Setupping Copy Metadata')
