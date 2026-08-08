@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AMQ Sort Song Library
 // @namespace    https://github.com/Hadarios
-// @version      1.0.1
+// @version      1.0.2
 // @description  Sorts the game's song library by most songs in entry and exports it as a txt file
 // @author       Hadarios
 // @match        https://*.animemusicquiz.com/*
@@ -13,7 +13,7 @@
 
 'use strict';
 
-let version = "1.0.1";
+let version = "1.0.2";
 
 const entries = [];
 const songCounts = [];
@@ -29,13 +29,13 @@ let sortedEntries;
 let fillFinished = false;
 
 // don't load on login page
-if (document.getElementById('startPage')) return;
+if (typeof Listener === "undefined") return;
 
-// Wait until the LOADING... screen is hidden and load script
-let loadInterval = setInterval(() => {
-    if (document.getElementById("loadingScreen").classList.contains("hidden")) {
-        setup();
+// Wait until the loading screen is hidden and load script
+const loadInterval = setInterval(() => {
+    if (document.querySelector("#loadingScreen.hidden")) {
         clearInterval(loadInterval);
+        setup();
     }
 }, 500);
 

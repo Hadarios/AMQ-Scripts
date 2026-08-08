@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AMQ Disable Artist Hover
 // @namespace    https://github.com/Hadarios
-// @version      1.0.1
+// @version      1.0.2
 // @description  Disables the floating window that appears when you hover over an artist
 // @author       Hadarios
 // @match        https://*.animemusicquiz.com/*
@@ -10,7 +10,7 @@
 // @updateURL    https://github.com/Hadarios/AMQ-Scripts/raw/master/amqDisableArtistHover.user.js
 // ==/UserScript==
 
-let version = "1.0.1";
+let version = "1.0.2";
 
 function createArtistHoverFromHoverDescription(artistHoverInformation, $trigger, delay, $container, searchCallback) {
     return;
@@ -35,13 +35,13 @@ function addJS_Node (text, s_URL, funcToRun, runOnLoad) {
 
 
 // don't load on login page
-if (document.getElementById('startPage')) return;
+if (typeof Listener === "undefined") return;
 
-// Wait until the LOADING... screen is hidden and load script
-let loadInterval = setInterval(() => {
-    if (document.getElementById("loadingScreen").classList.contains("hidden")) {
-        setup();
+// Wait until the loading screen is hidden and load script
+const loadInterval = setInterval(() => {
+    if (document.querySelector("#loadingScreen.hidden")) {
         clearInterval(loadInterval);
+        setup();
     }
 }, 500);
 

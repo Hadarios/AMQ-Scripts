@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AMQ Update Vintages
 // @namespace    https://github.com/Hadarios
-// @version      1.0.1
+// @version      1.0.2
 // @description  Script to automatically update all saved settings' vintage from yearMin-(yearMax - 1) to yearMin-yearMax
 // @author       Hadarios
 // @match        https://*.animemusicquiz.com/*
@@ -10,16 +10,16 @@
 // @updateURL    https://github.com/Hadarios/AMQ-Scripts/raw/master/amqUpdateVintages.user.js
 // ==/UserScript==
 
-let version = "1.0.1";
+let version = "1.0.2";
 
 // don't load on login page
-if (document.getElementById('startPage')) return;
+if (typeof Listener === "undefined") return;
 
-// Wait until the LOADING... screen is hidden and load script
-let loadInterval = setInterval(() => {
-    if (document.getElementById("loadingScreen").classList.contains("hidden")) {
-        setup();
+// Wait until the loading screen is hidden and load script
+const loadInterval = setInterval(() => {
+    if (document.querySelector("#loadingScreen.hidden")) {
         clearInterval(loadInterval);
+        setup();
     }
 }, 500);
 
