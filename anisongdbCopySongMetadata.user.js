@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Copy metadata button for AnisongDB
 // @namespace    https://github.com/Hadarios
-// @version      1.0.11
+// @version      1.0.12
 // @description  Adds a button to copy song metadata on AnisongDB
 // @author       Hadarios
 // @match        https://anisongdb.com
@@ -15,20 +15,20 @@ function copyMetadata(event, metadata, attributeName) {
 	var x = event.pageX + 10
 	var y = event.pageY - 20
 	console.log(event)
-	
+
 	navigator.clipboard.writeText(metadata);
 
 	if ($("#qpCopyMetadataPopUp").length != 0) {
 		return;
 	}
 
-	$('app-song-table').append(
+	$('app-clipboard-popup-outlet').append(
 		$('<div>Copied</div>')
 		.attr(attributeName, '')
 		.css('left', `${x}px`)
 		.css('top', `${y}px`)
 		.attr('id', 'qpCopyMetadataPopUp')
-		.addClass('clipboardPopUp')
+		.addClass('app-clipboard-popup')
 	)
 
 	setTimeout(() => {
@@ -39,6 +39,7 @@ function copyMetadata(event, metadata, attributeName) {
 function addCopyMetadata() {
     console.log('Adding Copy Metadata button')
     if ($("#qpCopyMetadata").length != 0) {
+        console.log('Already added, skipping')
         return;
     }
 
@@ -46,8 +47,10 @@ function addCopyMetadata() {
     var artist = $("#song-modal-artist").text().trim().substring(3)
     var anime = $("#song-modal-anime-japanese").text().trim()
 	var animeEN = $("#song-modal-anime-english").text().trim()
-    var mp3url = $("#song-modal-mp3-link").length !== 0 ? $("#song-modal-mp3-link").attr("href") : null;
-    var webmurl = $("#song-modal-720-link").length !== 0 ? $("#song-modal-720-link").attr("href") : ($("#song-modal-480-link").length !== 0 ? $("#song-modal-480-link").attr("href") : null);
+
+    var mp3url = $('.song-modal-link:contains("MP3") a').length !== 0 ? $('.song-modal-link:contains("MP3") a').attr("href") : null;
+    var webmurl = $('.song-modal-link:contains("720p") a').length !== 0 ? $('.song-modal-link:contains("720p") a').attr("href") : ($('.song-modal-link:contains("480p") a').length !== 0 ? $('.song-modal-link:contains("480p") a').attr("href") : null);
+
 	var type = $("#song-modal-song-type").text().trim()
 
     var metadata = `${anime} - ${type} (${song} - ${artist})\n\n${webmurl}\n${mp3url !== null ? mp3url : ''}`
@@ -65,24 +68,25 @@ function addCopyMetadata() {
             }
         }
     }
-	
-	
-	$(".song-modal-links")
+
+
+	$('.song-modal-panel:contains("Links")')
 	.prepend(
 		$('<div></div>')
-		.css('display', 'flex')
-		.css('justify-content', 'space-between')
+//		.css('display', 'flex')
+//		.css('justify-content', 'space-between')
+        .addClass('song-modal-panel-header')
 		.attr(attributeName, '')
 		.attr('id', 'qpCopyMetadataBox')
 	)
-	
-	$('.song-modal-links h3').appendTo($('#qpCopyMetadataBox'))
-	
+
+	$('.song-modal-panel:contains("Links") h3').appendTo($('#qpCopyMetadataBox'))
+
 	$('#qpCopyMetadataBox')
 	.append(
         $("<div>Copy metadata</div>")
         .attr('id', 'qpCopyMetadata')
-        .addClass("clickable")
+        .addClass("app-copyable")
         .attr(attributeName, '')
         .on('click', (event) => {
 			copyMetadata(event, metadata, attributeName);
@@ -92,9 +96,9 @@ function addCopyMetadata() {
 			return false;
 		})
 	)
-	
+
 	$('h3:contains("Song")')
-	.addClass("clickable")
+	.addClass("app-copyable")
 	.on('click', (event) => {
 		copyMetadata(event, songFormatted, attributeName);
 	})
@@ -106,7 +110,7 @@ function addCopyMetadata() {
 function setup() {
     console.log('Setupping Copy Metadata')
     document.addEventListener("click", (event) => {
-        if (event.target.getAttribute('title') !== 'More information') return;
+        if (!event.target.classList.contains('fa-plus')) return;
         setTimeout(() => {
             addCopyMetadata();
         }, 10);
