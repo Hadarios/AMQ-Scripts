@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Copy metadata button for AnisongDB
 // @namespace    https://github.com/Hadarios
-// @version      1.0.12
+// @version      1.0.13
 // @description  Adds a button to copy song metadata on AnisongDB
 // @author       Hadarios
 // @match        https://anisongdb.com
@@ -70,17 +70,18 @@ function addCopyMetadata() {
     }
 
 
-	$('.song-modal-panel:contains("Links")')
+	$('.song-modal-section:contains("Links")')
 	.prepend(
 		$('<div></div>')
 //		.css('display', 'flex')
 //		.css('justify-content', 'space-between')
-        .addClass('song-modal-panel-header')
+		.css('justify-content', 'flex-start')
+        .addClass('song-modal-section-header')
 		.attr(attributeName, '')
 		.attr('id', 'qpCopyMetadataBox')
 	)
 
-	$('.song-modal-panel:contains("Links") h3').appendTo($('#qpCopyMetadataBox'))
+	$('.song-modal-section:contains("Links") h3').appendTo($('#qpCopyMetadataBox'))
 
 	$('#qpCopyMetadataBox')
 	.append(
