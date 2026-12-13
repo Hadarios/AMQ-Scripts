@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Copy metadata button for AnisongDB
 // @namespace    https://github.com/Hadarios
-// @version      1.0.14
+// @version      1.0.15
 // @description  Adds a button to copy song metadata on AnisongDB
 // @author       Hadarios
 // @match        https://anisongdb.com
@@ -45,7 +45,7 @@ function addCopyMetadata() {
     }
 
     var song = $("#song-modal-song-name").text().trim()
-    var artist = $("#song-modal-artist").text().trim().substring(3)
+    var artist = $("#song-modal-artist").text().trim()
     var anime = $("#song-modal-anime-title").text().trim()
 	var animeAlt = $(".song-modal-alternate-titles .app-copyable").length !== 0 ? $(".song-modal-alternate-titles .app-copyable").first().text().trim() : anime
 
