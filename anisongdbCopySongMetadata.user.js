@@ -1,10 +1,11 @@
 // ==UserScript==
 // @name         Copy metadata button for AnisongDB
 // @namespace    https://github.com/Hadarios
-// @version      1.0.13
+// @version      1.0.14
 // @description  Adds a button to copy song metadata on AnisongDB
 // @author       Hadarios
 // @match        https://anisongdb.com
+// @match        https://anisongdb.com.
 // @icon         https://www.google.com/s2/favicons?sz=64&domaster=anisongdb.com
 // @require      https://code.jquery.com/jquery-3.7.1.min.js
 // @downloadURL  https://github.com/Hadarios/AMQ-Scripts/raw/master/anisongdbCopySongMetadata.user.js
@@ -45,8 +46,8 @@ function addCopyMetadata() {
 
     var song = $("#song-modal-song-name").text().trim()
     var artist = $("#song-modal-artist").text().trim().substring(3)
-    var anime = $("#song-modal-anime-japanese").text().trim()
-	var animeEN = $("#song-modal-anime-english").text().trim()
+    var anime = $("#song-modal-anime-title").text().trim()
+	var animeAlt = $(".song-modal-alternate-titles .app-copyable").length !== 0 ? $(".song-modal-alternate-titles .app-copyable").first().text().trim() : anime
 
     var mp3url = $('.song-modal-link:contains("MP3") a').length !== 0 ? $('.song-modal-link:contains("MP3") a').attr("href") : null;
     var webmurl = $('.song-modal-link:contains("720p") a').length !== 0 ? $('.song-modal-link:contains("720p") a').attr("href") : ($('.song-modal-link:contains("480p") a').length !== 0 ? $('.song-modal-link:contains("480p") a').attr("href") : null);
@@ -54,7 +55,7 @@ function addCopyMetadata() {
 	var type = $("#song-modal-song-type").text().trim()
 
     var metadata = `${anime} - ${type} (${song} - ${artist})\n\n${webmurl}\n${mp3url !== null ? mp3url : ''}`
-	var metadataEN = `${animeEN} - ${type} (${song} - ${artist})\n\n${webmurl}\n${mp3url !== null ? mp3url : ''}`
+	var metadataEN = `${animeAlt} - ${type} (${song} - ${artist})\n\n${webmurl}\n${mp3url !== null ? mp3url : ''}`
     var songFormatted = `"${song}" by ${artist}`
     var anisongFormatted = `${anime} - ${song} by ${artist}`
 
